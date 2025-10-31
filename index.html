@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Page d'accueil test</title>
+        <link rel="icon" href="logo.png">
+        
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_downward" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=star" />
+
+        <style>
+       /* ============================
+   THEME VARIABLES - Premium
+   Matte gold, deep black, subtle color accents
+   ============================ */
+:root{
+  --bg-900: #060507;            /* presque noir profond */
+  --bg-800: #0b0b0c;
+  --matte-gold-1: #C9B037;     /* doré doux */
+  --matte-gold-2: #8A795D;     /* doré mat plus sombre */
+  --glass: rgba(255,255,255,0.03);
+
+  --accent-aqua: #7fd6d9;      /* bleu eau léger */
+  --accent-violet: #a88ff8;    /* violet léger */
+  --accent-red-aqua: #ff6b6b;  /* "rouge eau" - un corail doux */
+  --accent-red-business: #e04e4e;
+  --accent-gold: var(--matte-gold-1);
+
+  --text-1: #f3f3f3;
+  --muted: #bdbdbd;
+  --glass-border: rgba(255,255,255,0.04);
+  --radius: 14px;
+  --transition: 450ms cubic-bezier(.22,.9,.32,1);
+}
+
+/* Reset léger (ne pas toucher footer global qui a ses propres styles) */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Montserrat", "Raleway", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  color:var(--text-1);
+  background: linear-gradient(180deg, var(--bg-900) 0%, #070708 100%);
+  overflow-x:hidden;
+  line-height:1.45;
+}
+
+/* ---------------------------
+   NAVIGATION / HEADER
+   --------------------------- */
+.header-index{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:80;
+  pointer-events:auto;
+  display:block;
+  width:100%;
+  transition:background var(--transition), transform var(--transition), box-shadow var(--transition);
+  will-change: transform, background;
+}
+
+.nav-wrapper{
+  max-width:1220px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 28px;
+  gap:18px;
+  transform:translateZ(0);
+  background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.15) 100%);
+  border-bottom: 1px solid transparent;
+  border-radius:0;
+}
+
+/* when scrolled / sticky state */
+.header-index.scrolled .nav-wrapper{
+  background: linear-gradient(180deg, rgba(5,4,4,0.85), rgba(10,9,9,0.82));
+  box-shadow: 0 6px 30px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.02) inset;
+  border-bottom:1px solid rgba(255,255,255,0.02);
+  backdrop-filter: blur(5px);
+}
+
+/* Hide nav when scrolling down */
+.nav-hidden{
+  transform: translateY(-110%) !important;
+  opacity:0;
+}
+
+/* logo */
+.nav-logo{
+  height:54px;
+  width:auto;
+  object-fit:contain;
+  transition: transform var(--transition);
+  z-index:85;
+  border-radius: 44px;
+}
+
+/* decorative left lines */
+.decor-left{display:flex; gap:8px; align-items:center}
+.decor-line{width:3px; height:34px; border-radius:2px; background:linear-gradient(180deg,var(--matte-gold-2), rgba(255,255,255,0.03)); opacity:0.9}
+.decor-line-2{height:28px; opacity:0.65}
+.decor-line-3{height:20px; opacity:0.5}
+
+/* nav menu */
+.nav-menu{
+  list-style:none;
+  display:flex;
+  gap:18px;
+  align-items:center;
+  margin:0;
+  padding:0;
+}
+.nav-menu-item{
+  position:relative;
+  font-weight:600;
+  letter-spacing:0.4px;
+  cursor:pointer;
+  padding:8px 12px;
+  color:var(--text-1);
+  transition:color 240ms;
+}
+.nav-menu-item:hover{color:var(--matte-gold-1)}
+
+/* arrow caret */
+.nav-menu-arrow{
+  display:inline-block;
+  margin-left:8px;
+  font-size:12px;
+  transform:translateY(-2px);
+  color:var(--muted);
+}
+
+/* submenu */
+.submenu-container{
+  position:absolute;
+  left:0;
+  top:37px;
+  min-width:260px;
+  background: linear-gradient(180deg, rgba(12,12,12,0.95), rgba(7,7,7,0.98));
+  border-radius:10px;
+  padding:14px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.7), 0 2px 0 rgba(255,255,255,0.02) inset;
+  opacity:0;
+  transform: translateY(8px) scale(.98);
+  pointer-events:none;
+  transition: opacity 260ms ease, transform 260ms ease;
+  z-index:90;
+  border:1px solid rgba(255,255,255,0.02);
+}
+.nav-menu-item:hover .submenu-container{
+  opacity:1;
+  transform: translateY(2px) scale(1);
+  pointer-events:auto;
+}
+
+/* submenu items */
+.submenu-item{display:flex; align-items:flex-start; gap:10px; padding:8px 6px}
+.submenu-title{font-weight:700; font-size:15px; color:var(--text-1)}
+.submenu-link{display:block; color:var(--muted); text-decoration:none; padding:6px 0; font-size:14px}
+.submenu-link:hover{color:var(--text-1); text-decoration:underline}
+
+/* contact button */
+.contact-button-container{margin-left:12px}
+.contact-button-link{
+  display:inline-block;
+  padding:10px 16px;
+  border-radius:10px;
+  background:linear-gradient(90deg, rgba(200,176,55,0.12), rgba(138,121,93,0.06));
+  color:var(--matte-gold-1);
+  border:1px solid rgba(200,176,55,0.12);
+  text-decoration:none;
+  font-weight:700;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.contact-button-link:hover{
+  transform:translateY(-3px);
+  box-shadow: 0 8px 30px rgba(137,121,93,0.12), 0 2px 6px rgba(0,0,0,0.6);
+}
+
+/* burger / sidebar (mobile) */
+#openBtn{display:none}
+.burger-menu{width:44px;height:38px;display:flex;flex-direction:column;justify-content:space-between;padding:8px;cursor:pointer}
+.burger-menu span{display:block;height:3px;background:linear-gradient(90deg,var(--matte-gold-1),var(--matte-gold-2));border-radius:3px;transition:all 220ms}
+
+/* Sidebar basic behaviour (we'll control class via JS) */
+.Sidebar{
+  position:fixed;
+  right:-100%;
+  top:0;
+  bottom:0;
+  width:320px;
+  background:linear-gradient(180deg,#070707,#0b0b0b);
+  padding:36px;
+  z-index:99;
+  transition:right 420ms cubic-bezier(.22,.9,.32,1);
+  box-shadow:-40px 0 80px rgba(0,0,0,0.65);
+}
+.Sidebar.open{right:0}
+
+/* overlay used by sidebar */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  z-index:88;
+  display:none;
+  opacity:0;
+  transition:opacity 240ms;
+}
+.overlay.active{display:block; opacity:1}
+
+/* ---------------------------
+   HERO / INTRO
+   --------------------------- */
+.container{
+  min-height:85vh; /* hero area (under the video) */
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:18px;
+  padding:120px 28px 60px;
+  max-width:1200px;
+  margin:0 auto;
+  z-index:40;
+  position:relative;
+}
+
+/* big headline - luxury style */
+.container h1{
+  font-family: "Oswald", "Lobster", "Montserrat", sans-serif;
+  font-weight:700;
+  font-size: clamp(34px, 7vw, 84px);
+  line-height:0.95;
+  margin:0;
+  letter-spacing:1px;
+  color:linear-gradient(90deg,var(--text-1),var(--matte-gold-1));
+  display:inline-block;
+  text-shadow: 0 6px 30px rgba(0,0,0,0.6);
+}
+
+/* subtle gold accent under first word */
+.container h1 span:first-child{
+  color:var(--matte-gold-1);
+  -webkit-text-stroke: 0.3px rgba(0,0,0,0.3);
+}
+
+/* CTA buttons */
+
+.btn-site-web {
+  position: relative;
+  top: 18px;
+  text-decoration: none;
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #060507a3;
+  box-shadow: 0px 2px 4px black;
+  border-radius: 20px;
+  font-weight: bold;
+  color: #C9B037;
+  overflow: hidden;
+}
+
+.btn-site-web span {
+  display: inline-block;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Animation vague up & down */
+@keyframes wave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Au hover, on applique l’animation avec décalage pour chaque lettre */
+.btn-site-web:hover span {
+  animation: wave 0.6s ease-in-out forwards;
+}
+
+.btn-site-web span:nth-child(1) { animation-delay: 0s; }
+.btn-site-web span:nth-child(2) { animation-delay: 0.05s; }
+.btn-site-web span:nth-child(3) { animation-delay: 0.1s; }
+.btn-site-web span:nth-child(4) { animation-delay: 0.15s; }
+.btn-site-web span:nth-child(5) { animation-delay: 0.2s; }
+.btn-site-web span:nth-child(6) { animation-delay: 0.25s; }
+
+
+.btns{display:flex; gap:14px; margin-top:10px}
+.btn-first{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 18px;
+  border-radius:12px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.06);
+  color:var(--text-1);
+  text-decoration:none;
+  font-weight:700;
+  backdrop-filter: blur(2px);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+.btn-first.b1{box-shadow: 0 8px 30px rgba(127,214,217,0.03)}
+.btn-first.b1:hover{transform:translateY(-6px); box-shadow: 0 18px 50px rgba(127,214,217,0.06)}
+.btn-first.b2{background: linear-gradient(90deg, rgba(201,176,55,0.07), rgba(138,121,93,0.04)); color:var(--matte-gold-1)}
+.btn-first.b2:hover{transform:translateY(-6px); box-shadow: 0 18px 50px rgba(201,176,55,0.06)}
+
+/* social bubbles (left column) */
+.container-contacts{
+  position:fixed;
+  left:22px;
+  bottom:38px;
+  z-index:40;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.medias{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.bubble{
+  width:48px;height:48px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.18));
+  display:flex;align-items:center;justify-content:center;box-shadow: 0 8px 30px rgba(0,0,0,0.55);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.bubble:hover{transform:translateY(-6px); box-shadow: 0 22px 60px rgba(0,0,0,0.6)}
+
+.logo-medias{width:22px;height:22px;opacity:0.95}
+
+/* ---------------------------
+   PRICING / CARDS (services)
+   --------------------------- */
+.title-offre{
+  text-align:center;
+  margin-top:36px;
+  font-size:28px;
+  font-weight:700;
+  color:var(--muted);
+  letter-spacing:1px;
+}
+
+/* container */
+.pricing-section{
+  padding:48px 28px;
+  max-width:1180px;
+  margin:0 auto;
+}
+.pricing-container{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:22px;
+  align-items:start;
+}
+
+/* card base */
+.cards{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.22));
+  border:1px solid rgba(255,255,255,0.03);
+  padding:22px;
+  border-radius:16px;
+  min-height:320px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  transition: transform 420ms cubic-bezier(.22,.9,.32,1), box-shadow 420ms;
+  will-change: transform, box-shadow;
+  overflow:hidden;
+}
+
+/* hover lift with colored box-shadow */
+.cards:hover{
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: 0 30px 70px rgba(2,2,2,0.7);
+}
+
+/* Titles */
+.cards h2{margin:0;font-size:20px;letter-spacing:0.6px}
+.cards .subtitle{margin:0;color:var(--muted);font-weight:500;font-size:14px}
+.features{margin:8px 0 0 0;padding-left:18px;color:var(--muted); font-size:14px}
+.price{margin-top:auto;font-weight:800;font-size:18px}
+.price span{color:var(--matte-gold-1); font-weight:900}
+
+/* CTA inside card */
+.cards .cta{
+  display:inline-block;
+  margin-top:10px;
+  padding:10px 14px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:700;
+  border:1px solid rgba(255,255,255,0.04);
+}
+
+/* Individual color accents (box-shadow + small banner) */
+/* One Page - bleu eau léger */
+.onepage-offer{
+  box-shadow: 0 16px 60px rgba(127,214,217,0.06), 0 1px 0 rgba(255,255,255,0.01) inset;
+  border-top: 3px solid rgba(127,214,217,0.12);
+}
+.onepage-offer h2{color:var(--accent-aqua)}
+
+/* MultiPage - violet léger */
+.multipage-offer{
+  box-shadow: 0 16px 60px rgba(168,143,248,0.06);
+  border-top:3px solid rgba(168,143,248,0.12);
+}
+.multipage-offer h2{color:var(--accent-violet)}
+
+/* Secondaire - "rouge eau" */
+.secondary-offer{
+  box-shadow: 0 16px 60px rgba(255,107,107,0.06);
+  border-top:3px solid rgba(255,107,107,0.12);
+}
+.secondary-offer h2{color:var(--accent-red-aqua)}
+
+/* Professionnel - doré */
+.professional-offer{
+  box-shadow: 0 18px 80px rgba(201,176,55,0.06);
+  border-top:3px solid rgba(201,176,55,0.12);
+  background: linear-gradient(180deg, rgba(15,12,7,0.6), rgba(8,6,3,0.45));
+}
+.professional-offer h2{color:var(--matte-gold-1)}
+
+/* make CTAs colored subtly */
+.onepage-offer .cta{background:rgba(127,214,217,0.06); color:var(--accent-aqua)}
+.multipage-offer .cta{background:rgba(168,143,248,0.06); color:var(--accent-violet)}
+.secondary-offer .cta{background:rgba(255,107,107,0.06); color:var(--accent-red-aqua)}
+.professional-offer .cta{background:linear-gradient(90deg, rgba(201,176,55,0.07), rgba(138,121,93,0.03)); color:var(--matte-gold-1)}
+
+/* ---------------------------
+   PACKAGING (starter/business/pro)
+   --------------------------- */
+.box-packaging{
+  margin:48px auto;
+  max-width:1180px;
+  display:grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap:22px;
+  padding:28px;
+}
+.box-packaging img#img_package{
+  display:none; /* kept from layout - we use cards */
+}
+
+/* starter (blue aqua) */
+.packaging-starter, .packaging-business, .packaging-pro{
+  padding:20px;
+  border-radius:14px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));
+  border:1px solid rgba(255,255,255,0.02);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+.packaging-starter .title-packaging-starter{color:var(--accent-aqua)}
+.packaging-business .title-packaging-starter{color:var(--accent-red-business)}
+.packaging-pro .title-packaging-starter{color:var(--matte-gold-1)}
+
+/* marketing message badge */
+.marketing-message{
+  margin-top:12px;
+  display:inline-block;
+  padding:8px 12px;
+  border-radius:10px;
+  background:linear-gradient(90deg, rgba(127,214,217,0.06), rgba(168,143,248,0.03));
+  font-weight:700;
+  color:var(--text-1);
+}
+
+/* buttons packaging */
+.btn-packaging{
+  margin-top:16px;
+  padding:10px 14px;
+  border-radius:10px;
+  border:0;
+  background: linear-gradient(90deg, rgba(201,176,55,0.08), rgba(138,121,93,0.04));
+  color:var(--matte-gold-1);
+  font-weight:800;
+  cursor:pointer;
+  transition:transform var(--transition);
+}
+.btn-packaging:hover{transform:translateY(-6px)}
+
+/* ---------------------------
+   "Pourquoi nous choisir" + "Qui sommes-nous"
+   --------------------------- */
+.pk-nous-choisir, .box-rapp-id{
+  max-width:1180px;
+  margin:48px auto;
+  padding:28px;
+  border-radius:14px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.18));
+  border:1px solid rgba(255,255,255,0.02);
+  box-shadow: 0 18px 60px rgba(0,0,0,0.55);
+}
+.title-rapp-id, .title-pk-nous-choisir{
+  font-size:22px;
+  margin:8px 0 12px;
+  color:var(--text-1);
+}
+.txt-rapp-id, .txt-pk-nous-choisir{
+  color:var(--muted);
+  white-space:pre-line;
+}
+
+/* === HERO SECTION === */
+.hero {
+  background: radial-gradient(circle at top left, #111 0%, #000 80%);
+  padding: 8rem 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1300px;
+  gap: 3rem;
+}
+.hero-text {
+  flex: 1 1 400px;
+}
+.hero-text h1 {
+  font-size: 3.2rem;
+  background: linear-gradient(90deg, #c9b037, #8a795d);
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+.hero-text p {
+  color: #d1d1d1;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+.cta-btn {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.2rem 1.0rem;
+  background: linear-gradient(90deg, #c9b037, #8a795d);
+  color: #000;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+.cta-btn:hover {
+  transform: scale(1.05);
+}
+.hero-image img {
+  width: 400px;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(201, 176, 55, 0.2);
+}
+
+/* === SERVICES === */
+.services {
+  background-color: #0a0a0a;
+  padding: 6rem 5%;
+  color: white;
+  text-align: center;
+}
+.services h2 {
+  font-size: 2.4rem;
+  background: linear-gradient(90deg, #c9b037, #8a795d);
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 3rem;
+}
+.service-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+.card {
+  background-color: #111;
+  border-radius: 20px;
+  padding: 1.8rem;
+  width: 300px;
+  position: relative;
+  transition: all 0.4s ease;
+}
+.card:hover {
+  transform: translateY(-10px);
+}
+.card .badge {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: #c9b037;
+  color: #000;
+  padding: 0.3rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+.card .badge.gold {
+  background: linear-gradient(90deg, #c9b037, #8a795d);
+}
+.card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+.card p {
+  font-size: 1rem;
+  color: #ccc;
+}
+.card .price {
+  margin-top: 1.2rem;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #c9b037;
+}
+.card.onepage { box-shadow: 0 0 30px rgba(0, 190, 255, 0.2); }
+.card.multipage { box-shadow: 0 0 30px rgba(160, 100, 255, 0.2); }
+.card.secondaire { box-shadow: 0 0 30px rgba(255, 80, 80, 0.2); }
+.card.pro { box-shadow: 0 0 40px rgba(201, 176, 55, 0.3); margin: 3rem auto; }
+
+/* Packaging */
+.card.pack-starter { box-shadow: 0 0 30px rgba(0, 190, 255, 0.2); }
+.card.pack-business { box-shadow: 0 0 30px rgba(255, 80, 80, 0.2); }
+.card.pack-pro { box-shadow: 0 0 40px rgba(201, 176, 55, 0.3); margin: 3rem auto; }
+
+
+/* ======= PACKAGE =======*/
+
+/* PACKAGES TEXT DETAILS */
+.packages .pack-details {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  text-align: left;
+}
+
+.packages .pack-details li {
+  font-size: 0.95rem;
+  color: #ccc;
+  margin-bottom: 0.4rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.packages .old-price {
+  text-decoration: line-through;
+  color: #777;
+  font-size: 0.9rem;
+}
+
+.packages .total,
+.packages .reduc {
+  text-align: center;
+  margin-top: 0.8rem;
+  font-size: 0.95rem;
+}
+
+.packages .reduc .new-price {
+  color: #c9b037;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+
+/* === WHY US === */
+.why-us {
+  padding: 6rem 5%;
+  background: radial-gradient(
+      circle at 50% 40%,
+      rgba(201, 176, 55, 0.12) 0%,      /* lueur dorée douce */
+      rgba(201, 176, 55, 0.08) 25%,     /* diffusion lente */
+      rgba(15, 15, 15, 0.92) 65%,       /* fondu vers gris foncé */
+      rgba(15, 15, 15, 1) 100%          /* fond final gris-noir */
+    ),
+    linear-gradient(
+      180deg,
+      rgba(15, 15, 15, 0.95) 0%,
+      rgba(15, 15, 15, 1) 100%
+    );
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  background-blend-mode: overlay;
+}
+
+.why-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+.why-card {
+  background: rgba(255, 255, 255, 0.05); /* léger voile blanc translucide */
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 2rem;
+  width: 260px;
+  box-shadow: 0 4px 25px rgba(201, 176, 55, 0.15);
+  transition: all 0.5s ease;
+}
+
+.why-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 8px 40px rgba(201, 176, 55, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(201, 176, 55, 0.2);
+}
+
+
+/* === ABOUT === */
+.about {
+  background: radial-gradient(circle at center, #000 0%, #0a0a0a 100%);
+  padding: 6rem 5%;
+  color: white;
+}
+
+
+.about-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+  gap: 2rem;
+}
+.about-text {
+  flex: 1 1 400px;
+}
+.about-text h2 {
+  font-size: 2.2rem;
+  background: linear-gradient(90deg, #c9b037, #8a795d);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.about-img img {
+  width: 380px;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(201, 176, 55, 0.25);
+}
+
+
+
+/*TEST PORTFOLIO*/
+
+main {
+  position: relative;
+  top: 0px;
+  width: 100%;
+  height: 800px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+
+.item {
+  width: 200px;
+  height: 300px;
+  list-style-type: none;
+  position: absolute;
+  z-index: 10;
+  top: 560px;
+  transform: translateY(-50%);
+  z-index: 1;
+  background-position: center;
+  background-size: cover;
+  border-radius: 20px;
+  box-shadow: 0 20px 30px rgba(255,255,255,0.3) inset;
+  transition: transform 0.1s, left 0.75s, top 0.75s, width 0.75s, height 0.75s;
+
+  &:nth-child(1), &:nth-child(2) {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+  }
+
+  &:nth-child(3) { left: 50%; }
+  &:nth-child(4) { left: calc(50% + 220px); }
+  &:nth-child(5) { left: calc(50% + 440px); }
+  &:nth-child(6) { left: calc(50% + 660px); opacity: 0; }
+}
+
+.content {
+  width: min(30vw,400px);
+  position: absolute;
+  top: 70%;
+  left: 60rem;
+  transform: translateY(-50%);
+  font: 400 0.85rem helvetica,sans-serif;
+  color: white;
+  background:  rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  padding: 10px;
+  text-shadow: 0 3px 8px rgba(0,0,0,0.5);
+  opacity: 0;
+  display: none;
+
+  & .title {
+    font-family: 'arial-black';
+    text-transform: uppercase;
+  }
+
+  & .description {
+    line-height: 1.7;
+    margin: 1rem 0 1.5rem;
+    font-size: 0.8rem;
+  }
+
+  & button {
+    width: fit-content;
+    background-color: rgba(0,0,0,0.1);
+    color: white;
+    border: 2px solid white;
+    border-radius: 0.25rem;
+    padding: 0.75rem;
+    cursor: pointer;
+  }
+}
+
+.item:nth-of-type(2) .content {
+  display: block;
+  animation: show 0.75s ease-in-out 0.3s forwards;
+}
+
+@keyframes show {
+  0% {
+    filter: blur(5px);
+    transform: translateY(calc(-50% + 75px));
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.nav {
+  position: relative;
+  top: 92%;
+  left: 103.3%;
+  transform: translateX(-50%);
+  z-index: 50000;
+  user-select: none;
+
+  & .btn {
+    background-color: rgb(0, 0, 0);
+    color: rgb(255, 255, 255);
+    border: 2px solid rgb(255, 255, 255);
+    margin: 0 0.25rem;
+    padding: 0.75rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.761);
+      color: black;
+      border: 2px solid black;
+      transform: scale(1.2);
+
+    }
+  }
+}
+
+/* ========== Portfolio =============*/
+
+
+/* === PORTFOLIO SECTION === */
+/* === PORTFOLIO SECTION avec fondu vers réseaux sociaux === */
+.portfolio {
+  background: linear-gradient(to bottom, #111 0%, #111 60%, #0f1724 100%);
+  padding: 6rem 5%;
+  text-align: center;
+  color: white;
+}
+.portfolio-text h2 {
+  font-size: 2.4rem;
+  background: linear-gradient(90deg, #c9b037, #8a795d);
+  -webkit-background-clip: text;
+  color: transparent;
+  position: relative;
+  top: -50px;
+}
+.portfolio-text p {
+  font-size: 1.1rem;
+  color: #ccc;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  top: -50px;
+  line-height: 1.6;
+}
+.portfolio-btn {
+  display: inline-block;
+  position: relative;
+  top:-10px;
+  padding: 0.9rem 2rem;
+  background: linear-gradient(90deg, #c9b037, #8a795d);
+  color: #000;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(201, 176, 55, 0.2);
+}
+.portfolio-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 0 35px rgba(201, 176, 55, 0.35);
+}
+
+
+/* Optionnel : animation fade-in avec GSAP */
+
+
+/* ========== Réseaux sociaux ======== */
+
+/* --- SECTION --- */
+.social-media-section {
+  background-color: #0f1724; /* bleu nuit */
+  padding: 100px 10%;
+  text-align: center;
+  position: relative;
+  top: 0px;
+}
+
+.section-title {
+  color: #ffffff;
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.1rem;
+  margin-bottom: 60px;
+}
+
+/* --- GRID --- */
+.social-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+}
+
+/* --- CARD --- */
+.social-card {
+  background: linear-gradient(145deg, #1c273c, #0e1622);
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.social-card h3 {
+  color: #ffffff;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+.social-card p {
+  color: #f5f1e9; /* blanc crème */
+  line-height: 1.6;
+  font-size: 0.95rem;
+  transition: transform 0.4s ease;
+}
+
+/* --- CTA BUTTON --- */
+.cta-btn {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%) translateY(30px);
+  opacity: 0;
+  background: linear-gradient(90deg, #00c6a7, #1de9b6); /* vert eau dynamique */
+  color: #0f1724;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 26px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 10px rgba(0, 198, 167, 0.4);
+}
+
+/* --- HOVER EFFECTS --- */
+.social-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  padding-top: 10px;
+}
+
+.social-card:hover p {
+  transform: scale(0.98);
+}
+
+.social-card:hover .cta-btn {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* --- BUTTON HOVER --- */
+.cta-btn:hover {
+  background: linear-gradient(90deg, #1de9b6, #00c6a7);
+  box-shadow: 0 0 15px rgba(0, 198, 167, 0.6);
+}
+
+/* --- BADGE MARKETING --- */
+.badge {
+  position: absolute;
+  top: 5895px;
+  z-index: 1000;
+  left: 44%;
+  background: linear-gradient(90deg, #00c6a7, #1de9b6);
+  color: #0f1724;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 12px rgba(0, 198, 167, 0.4);
+  transition: transform 0.3s ease;
+  
+}
+
+.highlight:hover .badge {
+  transform: scale(1.08);
+}
+
+
+/* --- BACKGROUND ANIMATION --- */
+.background-animation {
+  position: absolute;
+  bottom: -100px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.social-media-section {
+  position: relative;
+  overflow: hidden;
+  background-color: #0f1724;
+  padding: 100px 10%;
+  text-align: center;
+  z-index: 1;
+}
+
+/* --- PARTICLES --- */
+.background-animation span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: rgba(0, 198, 167, 0.35);
+box-shadow: 0 0 10px rgba(0, 198, 168, 0.878);
+  border-radius: 50%;
+  bottom: 0px;
+  animation: floatUp 2s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+
+/* ====== FOOTER ======*/
+
+footer {
+    background-color: #0f1724; /* même fond que le reste du site */
+    color: #f8f9fa; /* blanc crème doux */
+    padding: 60px 20px 20px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    top: 0px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    
+}
+
+.footer-section {
+    flex: 1 1 250px;
+    text-align: left;
+}
+
+.footer-section h3 {
+    color: #ffffff;
+    margin-bottom: 15px;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-section p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.footer-section a {
+    color: #ffd700; /* doré élégant pour contraster */
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.footer-bottom a {
+    color: #ffd700;
+    text-decoration: none;
+}
+
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+
+/* small decorative lines */
+.ligne1, .ligne2{height:3px; width:64px; background:linear-gradient(90deg,var(--matte-gold-1),rgba(255,255,255,0.03)); margin-bottom:12px; border-radius:6px}
+
+/* ---------------------------
+   RESPONSIVE
+   --------------------------- */
+@media (max-width:1100px){
+  .pricing-container{grid-template-columns:repeat(2,1fr)}
+  .box-packaging{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .nav-menu{display:none}
+  #openBtn{display:block}
+  .nav-logo{height:40px}
+  .container{padding:140px 18px 40px}
+  .pricing-container{grid-template-columns:1fr}
+  .container-contacts{left:10px; bottom:10px}
+  .header-index.scrolled .nav-wrapper{padding:12px 18px}
+}
+
+        </style>
+    </head>
+    
+
+    <body>
+
+        <video id="myVideo" muted playsinline style="width:100%; height:100vh; object-fit:cover; position:fixed; top:0; left:0; z-index:10;">
+  <source src="cadeau-animation.mp4" type="video/mp4">
+</video>
+
+<script>
+const video = document.getElementById("myVideo");
+
+video.pause();
+
+video.addEventListener("loadedmetadata", () => {
+  const duration = video.duration;
+  const virtualScrollLength = window.innerHeight * 5; // longueur virtuelle pour contrôler la vitesse de scroll
+  
+  // Crée une section "container" pour le scroll virtuel
+  const scrollContainer = document.createElement('div');
+  scrollContainer.style.height = virtualScrollLength + "px";
+  document.body.insertBefore(scrollContainer, document.body.firstChild);
+
+  let animationEnded = false;
+
+  function updateVideo() {
+    if (animationEnded) return;
+
+    const scrollTop = window.scrollY;
+    const scrollFraction = scrollTop / (virtualScrollLength - window.innerHeight);
+    const targetTime = duration * scrollFraction;
+
+    video.currentTime = targetTime;
+
+    // Quand la vidéo atteint la fin, on "libère" le scroll naturel
+    if (scrollFraction >= 1) {
+      animationEnded = true;
+      video.style.position = "relative";
+      video.style.height = "auto";
+      video.style.zIndex = "0";
+      window.scrollTo(0, 0); // remet en haut du contenu
+      scrollContainer.remove(); // supprime la zone virtuelle
+    } else {
+      requestAnimationFrame(updateVideo);
+    }
+  }
+
+  requestAnimationFrame(updateVideo);
+});
+</script>
+        
+       <header class="header-index">
+        <!-- Barre de navigation -->
+        <div class="nav-wrapper">
+
+            <!-- Barres décoratives à gauche -->
+            <div class="decor-left">
+                <div class="decor-line decor-line-1"></div>
+                <div class="decor-line decor-line-2"></div>
+                <div class="decor-line decor-line-3"></div>
+            </div>
+
+            <!-- Menu principal -->
+            <ul class="nav-menu">
+                <li class="nav-menu-item">Nos services 
+                    <span class="nav-menu-arrow">↑</span>
+                    <div class="submenu-container">
+                        <div class="submenu-item">
+                            <span class="submenu-title">Site web</span>
+                            <span class="submenu-caret">›</span>
+                            <div class="nested-submenu">
+                                <a class="submenu-link" href="offre-principal.html">Principal</a>
+                                <a class="submenu-link" href="offre-secondaire.html">Secondaire</a>
+                                <a class="submenu-link" href="offre-pro.html">Professionnel</a>
+                            </div>
+                        </div>
+                        <div class="submenu-item">
+                            <span class="submenu-title">Packaging</span>
+                            <span class="submenu-caret">›</span>
+                            <div class="nested-submenu">
+                                <a class="submenu-link" href="starter-pack.html">Starter Pack</a>
+                                <a class="submenu-link" href="package-business.html">Business Pack</a>
+                                <a class="submenu-link" href="#">Pro Pack</a>
+                            </div>
+                        </div>
+                        <div class="submenu-item">
+                            <a class="submenu-title" href="reseaux-sociaux.html">Réseaux sociaux</a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="nav-menu-item">Nos compétences 
+                    <span class="nav-menu-arrow">↑</span>
+                    <div class="submenu-container">
+                        <a class="submenu-link" href="abouts_us.html">À propos de nous</a><br>
+                        <a class="submenu-link" href="portfolio.html">Portfolio</a>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- Bouton contact -->
+            <div class="contact-button-container">
+                <a class="contact-button-link" href="contact.html">Nous contacter</a>
+            </div>
+
+            <!-- Logo -->
+            <img src="logo.png" alt="logo" class="nav-logo">
+          </div>
+
+            <a href="#" id="openBtn">
+                <div class="burger-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>  
+            </a>  
+
+            <div class="Sidebar" id="Mysidebar">
+                <a id="Close-Btn" href="#" class="close">x</a>
+                <ul>
+                    <li><a href="#">Nos services</a></li>
+                    <li><a href="#">Nos compétences</a></li>
+                    <li><a href="#">Nous contacter</a></li>
+                </ul>
+            </div>
+
+        </header>
+
+
+    <!-- TEST TES TEST.         TEST TES TES.       TES TES TES TEST.          CURSOR CURSOR -->
+
+
+        <!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1>Élevez votre présence digitale.</h1>
+      <p>Des sites web sur mesure, au design raffiné et épuré, qui allient performance et élégance.</p>
+      <a href="#services" class="cta-btn">Découvrir nos offres</a>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" alt="Hero Image" />
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES : SITES WEB -->
+<section id="services" class="services">
+  <h2>Création de sites web</h2>
+  <div class="service-row">
+    <div class="card onepage">
+      <span class="badge">Très demandé</span>
+      <h3>One Page</h3>
+      <p>Idéal pour présenter votre activité en une page élégante. Inclus SEO de base</p>
+      <div class="price">99,99€</div>
+      <a class="btn-site-web" href="offre-principal.html">
+        <span>E</span><span>n</span><span> </span>
+  <span>s</span><span>a</span><span>v</span><span>o</span><span>i</span><span>r</span><span> </span>
+  <span>p</span><span>l</span><span>u</span><span>s</span>
+      </a>
+    </div>
+    <div class="card multipage">
+      <span class="badge gold">Top vente</span>
+      <h3>Multi Pages</h3>
+      <p>Un site complet pour votre entreprise et vos services. Ne comprends pas de formulaire. Inclus SEO</p>
+      <div class="price">199,99€</div>
+      <a class="btn-site-web" href="offre-principal.html">
+        <span>E</span><span>n</span><span> </span>
+  <span>s</span><span>a</span><span>v</span><span>o</span><span>i</span><span>r</span><span> </span>
+  <span>p</span><span>l</span><span>u</span><span>s</span>
+      </a>
+    </div>
+    <div class="card secondaire">
+      <h3>Secondaire</h3>
+      <p>Site web multi-pages <stong>+</stong> Formulaire de contact et SEO. Convient parfaitement aux Starts-up qui souhiatent récolter des informations</p>
+      <div class="price">390,99€</div>
+      <a class="btn-site-web" href="offre-secondaire.html">
+        <span>E</span><span>n</span><span> </span>
+  <span>s</span><span>a</span><span>v</span><span>o</span><span>i</span><span>r</span><span> </span>
+  <span>p</span><span>l</span><span>u</span><span>s</span>
+      </a>
+    </div>
+  </div>
+  <div class="card pro">
+    <span class="badge gold">Premium</span>
+    <h3>Professionnel</h3>
+    <p>Site web multi-pages avec formulaire de contact et de paiement <strong>+</strong> Intégration possible de calendriers.</p>
+    <div class="price">699,99€</div>
+    <a class="btn-site-web" href="offre-pro.html">
+      <span>E</span><span>n</span><span> </span>
+  <span>s</span><span>a</span><span>v</span><span>o</span><span>i</span><span>r</span><span> </span>
+  <span>p</span><span>l</span><span>u</span><span>s</span>
+    </a>
+  </div>
+</section>
+
+<!-- SERVICES : PACKAGING -->
+<section class="services packages">
+  <h2>Nos offres marketing & packaging</h2>
+  <div class="service-row">
+
+    <!-- STARTER PACK -->
+    <div class="card pack-starter">
+      <h3>Starter Pack</h3>
+      <ul class="pack-details">
+        <li>Site vitrine One Page <span class="old-price">99,99 €</span></li>
+        <li>Création de logo personnalisé <span class="old-price">19,99 €</span></li>
+        <li>Création & mise en place de comptes réseaux sociaux <span class="old-price">49,99 €</span></li>
+      </ul>
+      <p class="total">Prix total : <span class="old-price">144,97 €</span></p>
+      <p class="reduc">Prix après réduction : <span class="new-price">119,99 €</span></p>
+
+      <a class="btn-site-web" href="starter-pack.html">
+        <span>E</span><span>n</span><span> </span>
+        <span>s</span><span>a</span><span>v</span><span>o</span><span>i</span><span>r</span><span> </span>
+        <span>p</span><span>l</span><span>u</span><span>s</span>
+      </a>
+    </div>
+
+    <!-- BUSINESS PACK -->
+    <div class="card pack-business">
+      <span class="badge">Populaire</span>
+      <h3>Business Pack</h3>
+      <ul class="pack-details">
+        <li>Offre secondaire : site multi-pages + formulaire <span class="old-price">390,99 €</span></li>
+        <li>Création de logo personnalisé <span class="old-price">19,99 €</span></li>
+        <li>Mise en place réseaux sociaux + 2 posts de lancement <span class="old-price">49,99 €</span></li>
+        <li>Gestion contenu réseaux sociaux 1 mois <span class="old-price">129,99 €</span></li>
+      </ul>
+      <p class="total">Prix total : <span class="old-price">590,96 €</span></p>
+      <p class="reduc">Prix après réduction : <span class="new-price">499,96 €</span></p>
+
+      <a class="btn-site-web" href="package-business.html">
+        <span>E</span><span>n</span><span> </span>
+        <span>s</span><span>a</span><span>v</span><span>o</span><span>i</span><span>r</span><span> </span>
+        <span>p</span><span>l</span><span>u</span><span>s</span>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- PRO PACK -->
+  <div class="card pack-pro">
+    <span class="badge gold">Exclusif</span>
+    <h3>Pro Pack</h3>
+    <ul class="pack-details">
+      <li>Offre professionnelle : site vitrine ou e-commerce <span class="old-price">690,99 €</span></li>
+      <li>Création de logo personnalisé <span class="old-price">19,99 €</span></li>
+      <li>Mise en place réseaux sociaux <span class="old-price">49,99 €</span></li>
+      <li>Gestion contenu réseaux sociaux 2 mois <span class="old-price">280 €</span></li>
+    </ul>
+    <p class="total">Prix total : <span class="old-price">975,95 €</span></p>
+    <p class="reduc">Prix après réduction : <span class="new-price">849,99 €</span></p>
+
+    <a class="btn-site-web" href="package-pro.html">
+      <span>E</span><span>n</span><span> </span>
+      <span>s</span><span>a</span><span>v</span><span>o</span><span>i</span><span>r</span><span> </span>
+      <span>p</span><span>l</span><span>u</span><span>s</span>
+    </a>
+  </div>
+</section>
+
+<!-- POURQUOI NOUS CHOISIR -->
+<section class="why-us">
+  <h2>Pourquoi nous choisir</h2>
+  <div class="why-container">
+    <div class="why-card">
+      <h3>Expertise</h3>
+      <p>Nous travaillons avec les meilleurs freelances pour vous garantir un site web professionnel, esthétique et performant.</p>
+    </div>
+    <div class="why-card">
+      <h3>Accompagnement</h3>
+      <p>De la première idée à la mise en ligne, notre équipe vous guide pas à pas avec un suivi clair et personnalisé.</p>
+    </div>
+    <div class="why-card">
+      <h3>Accessibilité</h3>
+      <p>Pensé pour les petits entrepreneurs, nos tarifs justes rendent la création d’un site web de qualité enfin accessible à tous.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUI SOMMES-NOUS -->
+<section class="about">
+  <div class="about-content">
+    <div class="about-text">
+      <h2>Qui sommes-nous ?</h2>
+      <p>Une équipe passionnée par le digital, le design et la performance. Nous concevons des expériences uniques pour chaque marque.</p>
+    </div>
+    <a href="abouts_us.html" class="portfolio-btn">À propos de nous</a>
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" alt="Team" />
+    </div>
+  </div>
+</section>
+
+
+
+<!-- PORTFOLIO SECTION -->
+<section class="portfolio">
+  <div class="portfolio-content">
+    <div class="portfolio-text">
+      <h2>Découvrez notre portfolio</h2>
+      <p>Explorez nos projets récents et voyez comment nous transformons les idées en expériences digitales élégantes et performantes.</p>
+      <a href="portfolio.html" class="portfolio-btn">Voir le portfolio</a>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="social-media" class="social-media-section">
+
+    <div class="background-animation"></div>
+
+  <h2 class="section-title">Nos Services Réseaux Sociaux</h2>
+  <p class="section-subtitle">
+    Développez votre présence en ligne grâce à des stratégies modernes et percutantes.
+  </p>
+
+  <div class="social-cards">
+    <!-- Setup réseaux sociaux -->
+    <div class="social-card">
+      <h3>Setup Réseaux Sociaux</h3>
+      <p>
+        Création complète du compte du réseau social souhaité avec intégration gratuite d’un logo sur mesure, 
+        description professionnelle, paramétrage personnalisé et création de stories à la une. 
+        Harmonisation des couleurs pour une identité visuelle cohérente.
+      </p>
+      <a class="cta-btn" href="reseaux-sociaux.html">Découvrir l'offre</a>
+    </div>
+<span class="badge">⭐ Très demandée</span>
+    <!-- Création de contenu standard -->
+    <div class="social-card highlight">
+  <h3>Création de Contenu – 4 Semaines</h3>
+  <p>
+    Conception de visuels et vidéos sur 4 semaines. 
+    Jusqu’à <strong>4 publications</strong> par semaine selon vos besoins (photo, visuel, citation, vidéo...). 
+    Analyse des performances et ajustement si nécessaire.
+  </p>
+  <a class="cta-btn" href="reseaux-sociaux.html">Découvrir l'offre</a>
+</div>
+
+    <!-- Création de contenu premium -->
+    <div class="social-card">
+      <h3>Création de Contenu Premium – 4 Semaines</h3>
+      <p>
+        Création quotidienne de visuels et vidéos pendant 4 semaines. 
+        Publication <strong>chaque jour</strong> pour maximiser votre visibilité. 
+        Analyse hebdomadaire des performances et ajustement stratégique.
+      </p>
+      <a class="cta-btn" href="reseaux-sociaux.html">Découvrir l'offre</a>
+    </div>
+  </div>
+</section>
+
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+        
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>À propos</h3>
+                <p>Découvrez notre mission et notre engagement à fournir des services de qualité.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: agence_freelance@yahoo.com</p>
+                <p>Téléphone: +33 1 23 45 67 89</p>
+            </div>
+            <div class="footer-section">
+                <h3>Suivez-nous</h3>
+                <a href="#">Facebook</a> | 
+                <a href="#">Instagram</a> | 
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Exemple. <a href="conditions_utilisations.html">Tous droits réservés.</a></p>
+        </div>
+
+        <!-- Put this code anywhere in the body of your page where you want the badge to show up. -->
+
+        <div itemscope itemtype='http://schema.org/Person' class='fiverr-seller-widget' style='display: inline-block;'>
+            <a itemprop='url' href=https://www.fiverr.com/antoine_gabriel rel="nofollow" target="_blank" style='display: inline-block;'>
+            <div class='fiverr-seller-content' id='fiverr-seller-widget-content-8cc4f058-45c5-4968-bc6d-2c622e08a43a' itemprop='contentURL' style='display: none;'></div>
+            <div id='fiverr-widget-seller-data' style='display: none;'>
+                <div itemprop='name' >antoine_gabriel</div>
+                <div itemscope itemtype='http://schema.org/Organization'><span itemprop='name'>Fiverr</span></div>
+                <div itemprop='jobtitle'>Seller</div>
+                <div itemprop='description'>Bonjour, je suis étudiant dans dans le domaine de l'informatique. Au cours de mon apprentissage j'ai pu acquérir de nombreuses notions de développement mais je suis aussi en mesure de vous aider dans votre communication par le biais des réseaux sociaux ( exemple : Instagram, Facebook, TikTok, YouTube, Twitter...)</div>
+            </div>
+        </a>
+        </div>
+        
+
+        <script id='fiverr-seller-widget-script-8cc4f058-45c5-4968-bc6d-2c622e08a43a' src='https://widgets.fiverr.com/api/v1/seller/antoine_gabriel?widget_id=8cc4f058-45c5-4968-bc6d-2c622e08a43a' data-config='{"category_name":"Digital Marketing"}' async='true' defer='true'></script>
+
+    </footer>
+
+        <script src="https://unpkg.com/ag-grid-community/dist/ag-grid-community.min.nostyle.js"></script>
+        <script src="app.js"></script>
+            <script src="server.js"></script>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+        
+        <script>
+/* ============================
+   NAV SHOW / HIDE + SCROLL STATE
+   ============================ */
+(function(){
+  const header = document.querySelector('.header-index');
+  const navWrapper = document.querySelector('.nav-wrapper');
+  let lastY = window.pageYOffset || 0;
+  let ticking = false;
+
+  function onScroll(){
+    const y = window.pageYOffset || 0;
+    // add class when passing a threshold so nav gets solid bg
+    if(y > 90){
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+
+    if(!ticking){
+      window.requestAnimationFrame(() => {
+        if(y > lastY + 8){ // scrolling down
+          header.classList.add('nav-hidden');
+        } else if (y < lastY - 8){ // scrolling up
+          header.classList.remove('nav-hidden');
+        }
+        lastY = y;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  // run once
+  onScroll();
+})();
+
+/* ============================
+   SIDEBAR (burger) + overlay
+   ============================ */
+(function(){
+  const openBtn = document.getElementById('openBtn');
+  const sidebar = document.getElementById('Mysidebar');
+  const overlay = document.querySelector('.overlay');
+  const closeBtn = document.getElementById('Close-Btn');
+
+  function openSidebar(e){
+    if(e) e.preventDefault();
+    sidebar.classList.add('open');
+    overlay.classList.add('active');
+  }
+  function closeSidebar(e){
+    if(e) e && e.preventDefault();
+    sidebar.classList.remove('open');
+    overlay.classList.remove('active');
+  }
+  // expose closeSidebar globally because html overlay calls closeSidebar()
+  window.closeSidebar = closeSidebar;
+
+  if(openBtn) openBtn.addEventListener('click', openSidebar);
+  if(closeBtn) closeBtn.addEventListener('click', closeSidebar);
+  if(overlay) overlay.addEventListener('click', closeSidebar);
+})();
+
+/* ============================
+   GSAP HEADLINE + HERO CINEMATIC ENTRANCE
+   ============================ */
+(function(){
+  // guard
+  if(typeof gsap === 'undefined') return;
+
+  // Split hero headline into spans for a fancy stagger
+  const hero = document.querySelector('.container');
+  if(!hero) return;
+
+  const h1 = hero.querySelector('h1');
+  const text = h1 ? h1.innerText.trim() : '';
+  if(h1){
+    // wrap each word in span
+    const words = text.split(' ').map(w => `<span class="word" style="display:inline-block; white-space:nowrap;">${w}</span>`).join(' ');
+    h1.innerHTML = words;
+  }
+
+  // simple parallax for hero on mouse move (subtle)
+  const parallaxEls = [hero, ...document.querySelectorAll('.btns, .container-contacts')];
+  window.addEventListener('mousemove', (e)=>{
+    const w = window.innerWidth, h = window.innerHeight;
+    const nx = (e.clientX - w/2) / (w/2);
+    const ny = (e.clientY - h/2) / (h/2);
+    parallaxEls.forEach((el, i)=>{
+      if(!el) return;
+      const depth = 6 + i;
+      el.style.transform = `translate3d(${nx*depth}px, ${ny*depth}px, 0)`;
+      el.style.transition = 'transform 600ms cubic-bezier(.22,.9,.32,1)';
+    });
+  });
+
+  // Timeline for entrance
+  const tl = gsap.timeline({defaults:{duration:0.9, ease:"power3.out"}});
+  tl.from('.header-index', {y:-30, opacity:0, duration:0.8}, 0);
+  tl.from('.container .word', {y:36, opacity:0, stagger:0.06, scale:0.98, transformOrigin:'left center'}, 0.12);
+  tl.from('.btns .btn-first', {y:18, opacity:0, stagger:0.08}, 0.6);
+  tl.from('.container-contacts .bubble', {y:18, opacity:0, stagger:0.06}, 0.7);
+
+  // subtle looped shimmer on gold items (not aggressive)
+  gsap.to('.matte-gold-shimmer', {duration:3.8, repeat:-1, ease:'sine.inOut', yoyo:true, opacity:0.12});
+})();
+
+/* ============================
+   INTERSECTION OBSERVER -> GSAP reveal for sections
+   ============================ */
+(function(){
+  if(typeof gsap === 'undefined') return;
+  const revealEls = document.querySelectorAll('.cards, .packaging-starter, .box-rapp-id, .pk-nous-choisir, .pricing-section > .pricing-container > .cards');
+  const opts = {threshold: 0.12};
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        gsap.fromTo(el, {y:28, opacity:0, scale:0.995}, {y:0, opacity:1, scale:1, duration:0.9, ease:'power3.out', overwrite:true});
+        io.unobserve(el);
+      }
+    });
+  }, opts);
+  revealEls.forEach(el => {
+    el.style.opacity = 0;
+    io.observe(el);
+  });
+
+  // small stagger for pricing cards grid
+  const pricingCards = document.querySelectorAll('.pricing-container .cards');
+  pricingCards.forEach((c, idx) => {
+    c.style.opacity = 0;
+    setTimeout(()=> {
+      gsap.to(c, {opacity:1, y:0, duration:0.9, delay: idx*0.08, ease:'power3.out'});
+    }, 380 + idx*60);
+  });
+})();
+
+/* ============================
+   SMOOTH ANCHOR SCROLL (optional)
+   ============================ */
+(function(){
+  document.addEventListener('click', function(e){
+    const t = e.target.closest('a[href^="#"]');
+    if(!t) return;
+    const id = t.getAttribute('href');
+    if(id === '#' || id === '') return;
+    const target = document.querySelector(id);
+    if(!target) return;
+    e.preventDefault();
+    window.scrollTo({top: target.getBoundingClientRect().top + window.pageYOffset - 80, behavior:'smooth'});
+  });
+})();
+
+/* ============================
+   Accessibility small helpers
+   ============================ */
+(function(){
+  // make submenu keyboard accessible
+  const items = document.querySelectorAll('.nav-menu-item');
+  items.forEach(it => {
+    it.setAttribute('tabindex', 0);
+    it.addEventListener('keyup', (e) => {
+      if(e.key === 'Enter' || e.key === ' ') it.classList.toggle('open');
+    });
+  });
+})();
+
+
+
+/* ==============================
+    PORTFOLIO JAVA
+    ================================ */
+
+    gsap.utils.toArray(".portfolio-content").forEach((el) => {
+  gsap.from(el, {
+    scrollTrigger: el,
+    opacity: 0,
+    y: 50,
+    duration: 1.2,
+    ease: "power3.out",
+  });
+});
+
+
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+
+
+
+    </body>
+
+    
+
+    
+</html>
+
